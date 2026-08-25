@@ -10,14 +10,14 @@ import java.util.Optional;
 
 public class UserService {
 
-    private final UserRepository userRepository;
+    private final UserRepository repository;
 
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserService(UserRepository repository) {
+        this.repository = repository;
     }
 
-    public void salvarUser(User user){
-        userRepository.saveAndFlush(user);
+    public void saveUser(User user){
+        repository.saveAndFlush(user);
     }
 
     public User searchUserByEmail(String email){
@@ -25,6 +25,23 @@ public class UserService {
         return repository.findByEmail(email).orElseThrow(
                 () -> new RuntimeException("Email not found")
         );
+    }
+
+    public void deleteUserByEmail(String email){
+        repository.deleteByEmail(email);
+
+    }
+
+    public void updateUserById(Integer Id, User user){
+        User userEntity = repository.findById(Id).orElseThrow(
+                () -> new RuntimeException("User not found"));
+        User updatedUser = User.builder()
+                .email(user.getEmail() != null ? user.getEmail() : userEntity.getEmail())
+                .name(user.getName() != null ? user.getName() : userEntity.getName())
+                .id(userEntity.getId())
+                .build();
+
+        repository.saveAndFlush(updatedUser);
     }
 
 }
