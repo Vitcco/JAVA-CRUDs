@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@Table (name = "User")
+@Table (name = "userData")
 @Entity
 
 
