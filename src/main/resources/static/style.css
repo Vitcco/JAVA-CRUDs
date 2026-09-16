@@ -1,39 +1,82 @@
-@import url('https://fonts.googleapis.com/css2?family=Caacupe+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
 
-*{
-    font-family: "Caacupe One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 34px;
+html, body{
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
 }
 
-.container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-}
-
-.container-login{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 10px;
-
-}
-
-.container-login{
-    background-color: red;
-    border-radius: 10px;
-    background-size: cover;
-    border: 6px; solid var(black);
-
-}
-
-.bg{
-    position: absolute;
+body{
     background-image: url('img/bg2.jpg');
-    width: 100vh;
-    height: 100vh;
+    width: 7680px;
+    height: 4320px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    box-shadow-blur: 30px;
+    backdrop-filter: blur(20px);
+
+}
+
+.background{
+    filter: blur(20px);
+}
+
+.card-container{
+    text-align: center;
+    background-color: #1C4067;
+    border-radius: 35px;
+    width: 534px;
+    height: 646px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.title{
+    font-family: Gloock, serif;
+    font-size: 64px;
+    display: flex;
+    justify-content: right;
+
+}
+
+.exclusive{
+    font-family: Roboto Serif, serif;
+    font-weight: lighter;
+    font-size: 20px;
+}
+
+.diffont{
+    font-family: Roboto serif;
+    font-size: 20px;
+    font-weight: lighter;
+    padding-bottom: 0px;
+    padding-top: 26px;
+}
+
+.info{
+    color: papayawhip;
+    position: absolute;
+    flex: auto;
+}
+
+.input{
+    font-family: Roboto Serif, serif;
+    color: blue;
+    border: #3F6288;
+    border-radius: 15px;
+    outline: none;
+}
+
+input::placeholder{
+    font-family: "Roboto Serif", serif;
+    font-size: 9px;
+    opacity: 50%;
+    padding-left: 5px;
+    padding-right: 5px;
+
 }
